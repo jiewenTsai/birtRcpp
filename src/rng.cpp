@@ -6,6 +6,9 @@
 // PG(1, z) = J*(1, z / 2) / 4, where J* is sampled by Devroye's method: a proposal mixing a
 // truncated exponential (x > t) and a truncated inverse Gaussian (x < t), accepted by the
 // alternating series of the J* density (Polson, Scott & Windle, 2013, Section 4).
+// Translated from the Julia package PolyaGammaSamplers.jl 0.1.0, Copyright (c) 2021 Ivan Gutierrez and
+// contributors, MIT licence, which follows the R package BayesLogit, (C) Nicholas Polson, James Scott,
+// Jesse Windle, 2012-2019, GPL version 3 or later. The notices are in inst/COPYRIGHTS.
 static const double PG_T = 0.64;
 
 static double pg_coef(int n, double x) {            // n-th term of the series for the J* density

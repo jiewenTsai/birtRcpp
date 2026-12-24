@@ -2,7 +2,13 @@ Package: birtRcpp
 Type: Package
 Title: BIvariate Response Time Modeling with 'Rcpp'
 Version: 0.3.0
-Authors@R: person("Jie-Wen", "Tsai", role = c("aut", "cre"), email = "tsai.jiewen@gmail.com")
+Authors@R: c(
+    person("Jie-Wen", "Tsai", role = c("aut", "cre"), email = "tsai.jiewen@gmail.com"),
+    person("Iv\u00e1n", "Guti\u00e9rrez", role = "cph", comment = "Polya-Gamma sampler, translated from PolyaGammaSamplers.jl"),
+    person("Nicholas G.", "Polson", role = "cph", comment = "Polya-Gamma sampler, after BayesLogit"),
+    person("James G.", "Scott", role = "cph", comment = "Polya-Gamma sampler, after BayesLogit"),
+    person("Jesse", "Windle", role = "cph", comment = "Polya-Gamma sampler, after BayesLogit"))
+Copyright: See inst/COPYRIGHTS for the code adapted from PolyaGammaSamplers.jl and BayesLogit.
 Description: Item response and response time models fitted from their full conditionals.
     A built-in model is chosen with ecm(data, model = ...) or gibbs(data, model = ...): the
     two-parameter logistic model, alone or with log-normal response times (van der Linden,
