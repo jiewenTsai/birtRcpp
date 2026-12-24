@@ -1,5 +1,7 @@
 # birtRcpp (development version)
 
+* The source of the Polya-Gamma sampler is stated in `inst/COPYRIGHTS`, `DESCRIPTION` and `src/rng.cpp`: it is a translation of PolyaGammaSamplers.jl (MIT), which follows BayesLogit (GPL version 3 or later). The code is unchanged.
+
 * Fixed: `gibbs()` of the quantile (ALD) models could get stuck with the residual variance of an item at about 1e10 (`sigma2t`), with that item's `lambda` drawn to its prior and its `rho` shrunk to 0, in some chains (with `collapse = TRUE` or `FALSE`, in `model = "cross"` and `"latent"`). The cause was the inverse Gaussian draw behind the ALD mixing variables: the formula of Michael, Schucany and Haas (1976) subtracted two nearly equal large numbers when a residual was close to 0 and returned 0, so the mixing variable hit its upper bound of 1e10 and pulled the variance up with it. The draw now uses the algebraically equivalent rationalized form, which is exact at any `mu / lambda` (a regression test checks E[1/X] at `mu / lambda` = 1e9 and 1e15). Gibbs fits of quantile models from earlier versions should be refitted; check them with `max()` of the `sigma2t` draws. ECM fits (`ecm(quantile = )`) and the mean models were not affected.
 
 # birtRcpp 0.3.0

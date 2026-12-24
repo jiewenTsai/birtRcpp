@@ -454,6 +454,12 @@ accessors `summary()`, `coef()`, `estimates()`, `scores()`, `reliability()`, `co
 - [README.zh-TW.md](README.zh-TW.md): the full description in Chinese, with the Julia-to-R name
   table, the corrections to the Julia samplers and the validation against Julia and JAGS.
 
+## Sources of code
+
+The Polya-Gamma sampler in `src/rng.cpp` is translated from the Julia package PolyaGammaSamplers.jl (Iván
+Gutiérrez and contributors, MIT), which follows the R package BayesLogit (Polson, Scott and Windle, GPL
+version 3 or later). The notices are in [inst/COPYRIGHTS](inst/COPYRIGHTS).
+
 ## References
 
 Meng, X.-L., & Rubin, D. B. (1993). Maximum likelihood estimation via the ECM algorithm: A general
